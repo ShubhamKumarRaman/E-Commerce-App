@@ -1,0 +1,74 @@
+npx create-expo-app@latest
+
+npm run start -> npm expo start
+npm run reset-project
+
+npm install nativewind@4.2.7 react-native-reanimated react-native-safe-area-context
+npm install --save-dev tailwindcss@^3.4.17 prettier-plugin-tailwindcss@^0.5.11 babel-preset-expo
+npx tailwindcss init
+
+
+npx expo start --clear
+
+
+1. tailwind.config.js (Most Likely Cause)
+
+/** @type {import('tailwindcss').Config} */
+module.exports = {
+  // Update these paths to include ./src/
+  content: [
+    "./App.{js,jsx,ts,tsx}", 
+    "./src/**/*.{js,jsx,ts,tsx}"
+  ],
+  presets: [require("nativewind/preset")], // Required if using NativeWind v4
+  theme: {
+    extend: {},
+  },
+  plugins: [],
+}
+
+2. Your Root Layout / Entry File (src/app/_layout.tsx or App.tsx)
+
+If you moved your global.css file into src/ (e.g., src/global.css), check the import path in your main entry file:
+• If using Expo Router: Open src/app/_layout.tsx (or .js) and verify the relative path to your CSS file:javascript
+import "../global.css"; // Adjust depending on where global.css sits
+Use code with caution.
+• If using standard App.tsx: If App.tsx stayed in the root folder and global.css moved into src/, update the import in App.tsx:javascript
+import "./src/global.css";
+Use code with caution.
+
+3. metro.config.js (NativeWind v4 only)
+
+If you are using NativeWind v4, check the input path passed to withNativeWind in metro.config.js. If you moved global.css inside src/, update this path:
+javascript
+const { getDefaultConfig } = require("expo/metro-config");
+const { withNativeWind } = require("nativewind/metro");
+
+const config = getDefaultConfig(__dirname);
+
+// Update './global.css' to './src/global.css' if you moved the file
+module.exports = withNativeWind(config, { input: "./src/global.css" });
+Use code with caution.
+
+4. tsconfig.json (If using TypeScript & Path Aliases)
+
+If you use @/ imports or custom path aliases, update your tsconfig.json to map to src/:
+json
+{
+  "extends": "expo/tsconfig.base",
+  "compilerOptions": {
+    "strict": true,
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  }
+}
+Use code with caution.
+(Also check nativewind-env.d.ts—keep it in the root directory, or ensure tsconfig.json's include array points to wherever you moved it).
+
+5. Clear the Metro Bundler Cache
+
+After updating config files, Metro often caches the old folder structure. Restart your server with the clear cache flag:
+bash
+npx expo start -c
+np
