@@ -44,7 +44,6 @@ export default function Home() {
                         scrollEventThrottle={16}
                         onScroll={(e) => {
                             const slide = Math.ceil(e.nativeEvent.contentOffset.x / e.nativeEvent.layoutMeasurement.width)
-
                             if (slide !== activeBannerIndex) {
                                 setActiveBannerIndex(slide)
                             }
@@ -53,6 +52,8 @@ export default function Home() {
                             <View key={index} className="relative w-full h-48 bg-gray-200 overflow-hidden" style={{ width: width - 32 }}>
                                 <Image source={{ uri: banner.image }}
                                     className="w-full h-full" resizeMode="cover" />
+
+                                {/* <View className="absolute insert-0 bg-black/40" /> */}
 
                                 <View className="absolute bottom-4 left-4 z-10">
                                     <Text className="text-white text-2xl font-bold">{banner.title}</Text>

@@ -2,10 +2,16 @@ import { useState } from "react";
 import { Text, TextInput, TouchableOpacity, View, ActivityIndicator } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import Toast from 'react-native-toast-message';
+// import { Ionicons } from "@expo/vector-icons";
+// import { useRouter, Link } from "expo-router";
+// import { useSignUp } from "@clerk/clerk-expo";
+// import { COLORS } from "@/constants";
+
 import { Ionicons } from "@expo/vector-icons";
 import { useRouter, Link } from "expo-router";
-import { useSignUp } from "@clerk/clerk-expo";
-import { COLORS } from "@/constants";
+import { useSignUp } from "@clerk/expo";
+// import { COLORS } from "@/constants";
+import { COLORS } from "../constants";
 
 export default function SignUpScreen() {
     const { isLoaded, signUp, setActive } = useSignUp();
